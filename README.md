@@ -6,6 +6,9 @@ Lay out equal-width tiles on small or large viewports, distribute leftover pixel
 
 A grid can draw a tile in one place and dispatch a click to its neighbor if painting and input code round dimensions differently. CSS Grid describes how tracks and gaps form a layout. Weaver uses one integer track calculation for both drawing and input. [W3C, CSS Grid Layout Module Level 1](https://www.w3.org/TR/css-grid-1/#grid-tracks)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-weaver](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-weaver.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-weaver)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-weaver** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-weaver-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/weaver#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-weaver-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-weaver-starter-0.1.0.zip)
