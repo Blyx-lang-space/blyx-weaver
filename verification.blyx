@@ -1,0 +1,38 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use weaver;
+
+pub fn weaver_verify_install() -> i64 {
+    if !(we_columns(0, 0, 0, 80, 3) == 0 && we_columns(4, 0, 0, 80, 3) == 1) { return 1; }
+    if !(we_columns(320, 8, 8, 80, 6) == 3) { return 2; }
+    let a = we_rect(13, 0, 1, 3, 4, 0);
+    let b = we_rect(13, 0, 1, 3, 4, 1);
+    let c = we_rect(13, 0, 1, 3, 4, 2);
+    if !(at(a, 2) == 4.0 && at(b, 2) == 4.0 && at(c, 2) == 3.0 && at(c, 0) == 10.0) { return 3; }
+    if !(we_hit(13, 0, 1, 3, 4, 4, 4, 1) == -1) { return 4; }
+    if !(we_hit(13, 0, 1, 3, 4, 4, 1, 4) == -1) { return 5; }
+    if !(we_hit(13, 0, 1, 3, 4, 4, 1, 5) == 3 && we_hit(13, 0, 1, 3, 4, 4, 6, 5) == -1) { return 6; }
+    if !(len(we_rect(2, 0, 1, 3, 4, 0)) == 0) { return 7; }
+    let mut x = 0;
+    while x < 13 {
+        let id = we_hit(13, 0, 1, 3, 4, 3, x, 0);
+        if id >= 0 {
+            let box = we_rect(13, 0, 1, 3, 4, id);
+    if !(at(box, 0) <= at([x], 0) && at([x], 0) < at(box, 0) + at(box, 2)) { return 8; }
+        }
+        x += 1;
+    }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn weaver_check_name(code: i64) -> str {
+    if code == 1 { return "collapsed viewport"; }
+    if code == 2 { return "responsive columns"; }
+    if code == 3 { return "rounding spans full viewport"; }
+    if code == 4 { return "column gutter"; }
+    if code == 5 { return "row gutter"; }
+    if code == 6 { return "partial final row"; }
+    if code == 7 { return "no room"; }
+    if code == 8 { return "hit and layout agree"; }
+    ""
+}
