@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(weaver_batch_header());
+    println!(weaver_batch_record("13\t0\t1\t3\t4\t0"));
+    println!(weaver_batch_record("13\t0\t1\t3\t4\t2"));
+}

@@ -1,0 +1,63 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use weaver;
+
+// Keep the accumulator negative so the signed minimum can be represented.
+fn batch_integer(raw: str, validate: bool) -> i64 {
+    let negative = text_starts(raw, "-");
+    let mut digits = raw;
+    if negative { digits = text_after(raw, "-"); }
+    else if text_starts(raw, "+") { digits = text_after(raw, "+"); }
+    if digits == "" { return 0; }
+    let mut limit = -9223372036854775807;
+    if negative { limit -= 1; }
+    let mut value = 0;
+    while digits != "" {
+        let mut digit = 0;
+        while digit < 10 && !text_starts(digits, int_text(digit)) { digit += 1; }
+        if digit == 10 || value < limit / 10 { return 0; }
+        value *= 10;
+        if value < limit + digit { return 0; }
+        value -= digit;
+        digits = text_after(digits, int_text(digit));
+    }
+    if validate { return 1; }
+    if negative { return value; }
+    return 0 - value;
+}
+
+pub fn weaver_batch_header() -> str { "width\tinset\tgap\tcols\trow_height\tindex" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn weaver_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 6 { return [-1]; }
+    let raw_width = text_trim(args_at(fields, 0));
+    if batch_integer(raw_width, true) == 0 { return [1]; }
+    let width = batch_integer(raw_width, false);
+    let raw_inset = text_trim(args_at(fields, 1));
+    if batch_integer(raw_inset, true) == 0 { return [2]; }
+    let inset = batch_integer(raw_inset, false);
+    let raw_gap = text_trim(args_at(fields, 2));
+    if batch_integer(raw_gap, true) == 0 { return [3]; }
+    let gap = batch_integer(raw_gap, false);
+    let raw_cols = text_trim(args_at(fields, 3));
+    if batch_integer(raw_cols, true) == 0 { return [4]; }
+    let cols = batch_integer(raw_cols, false);
+    let raw_row_height = text_trim(args_at(fields, 4));
+    if batch_integer(raw_row_height, true) == 0 { return [5]; }
+    let row_height = batch_integer(raw_row_height, false);
+    let raw_index = text_trim(args_at(fields, 5));
+    if batch_integer(raw_index, true) == 0 { return [6]; }
+    let index = batch_integer(raw_index, false);
+    let result = we_rect(width, inset, gap, cols, row_height, index);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

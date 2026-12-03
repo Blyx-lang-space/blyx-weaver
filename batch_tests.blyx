@@ -1,0 +1,27 @@
+use std::cli;
+use batch;
+
+fn close_values(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let mut magnitude = at(expected, i);
+        if magnitude < 0.0 { magnitude = -magnitude; }
+        let limit = 0.00000001 * (1.0 + magnitude);
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+fn main() {
+    if !close_values(weaver_batch_record("13\t0\t1\t3\t4\t0"), [0, 0, 0, 4, 4]) { process_exit(10); }
+    if !close_values(weaver_batch_record("13\t0\t1\t3\t4\t2"), [0, 10, 0, 3, 4]) { process_exit(11); }
+    if !close_values(weaver_batch_record("13\t0\t1\t3\t4\t0\textra"), [-1]) { process_exit(21); }
+    if !close_values(weaver_batch_record("9223372036854775808\t0\t1\t3\t4\t0"), [1]) { process_exit(30); }
+    if !close_values(weaver_batch_record("13\t9223372036854775808\t1\t3\t4\t0"), [2]) { process_exit(31); }
+    if !close_values(weaver_batch_record("13\t0\t9223372036854775808\t3\t4\t0"), [3]) { process_exit(32); }
+    if !close_values(weaver_batch_record("13\t0\t1\t9223372036854775808\t4\t0"), [4]) { process_exit(33); }
+    if !close_values(weaver_batch_record("13\t0\t1\t3\t9223372036854775808\t0"), [5]) { process_exit(34); }
+    if !close_values(weaver_batch_record("13\t0\t1\t3\t4\t9223372036854775808"), [6]) { process_exit(35); }
+}
