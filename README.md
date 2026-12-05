@@ -123,3 +123,7 @@ The batch command also accepts a wider table with the required columns in any or
 For imports, call `weaver_bind_columns(header)` once and pass the result to `weaver_bound_record(binding, row)` from `vendor::weaver::window`. An empty binding signals an invalid header. Run `blyxc native-run vendor/weaver/batch_cli.blyx -- vendor/weaver/window_sample.tsv` to try a reordered export.
 
 [Native demo, downloads and TSV file input](CLI.md)
+
+## Import UTF-8 spreadsheet exports
+
+The TSV reader now accepts a UTF-8 byte order mark at the start of the header, including spreadsheet exports with reordered columns. Column names and row data retain their original contents.
